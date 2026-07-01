@@ -1,0 +1,62 @@
+/* Solid Store — colour tokens
+   Warm charcoal surfaces (never cold black), paper-toned text,
+   Solid red reserved strictly for actions, warm gold that invites. */
+
+:root {
+  /* ---- Surfaces (warm charcoal, never cold black) ---- */
+  --ink-0: #0E0D0B; /* page background */
+  --ink-1: #16140F; /* card surface */
+  --ink-2: #1C1914; /* raised surface, inputs */
+  --ink-3: #241F18; /* hover surface */
+  --line: #2A251D;  /* hairline border */
+  --line-soft: #1F1B15; /* faint divider */
+
+  /* ---- Text (paper-toned) ---- */
+  --paper: #F6F1E8;       /* primary text */
+  --paper-dim: #A39A8B;   /* secondary text */
+  --paper-faint: #6A6359; /* tertiary, hints */
+  --paper-ghost: #46413A; /* disabled, strike-through */
+
+  /* ---- Brand & accent ---- */
+  --red: #E63946;       /* actions only — buttons, links, cart */
+  --red-deep: #B82D38;  /* button hover */
+  --gold: #CBA661;      /* invitation — trust icons, warmth, value */
+  --clay: #CC7A52;      /* category: pitch decks */
+  --sky: #6494C4;       /* category: website kits */
+  --sage: #6F9C7A;      /* category: ui elements */
+
+  /* ---- Accent washes (tinted backgrounds for tags/badges/media) ---- */
+  --red-wash: rgba(230, 57, 70, 0.12);
+  --gold-wash: rgba(203, 166, 97, 0.14);
+  --clay-wash: rgba(204, 122, 82, 0.14);
+  --sky-wash: rgba(100, 148, 196, 0.14);
+  --sage-wash: rgba(111, 156, 122, 0.14);
+
+  /* =====================================================
+     Semantic aliases — reference these in components.
+     ===================================================== */
+  --bg-page: var(--ink-0);
+  --surface-card: var(--ink-1);
+  --surface-raised: var(--ink-2);
+  --surface-hover: var(--ink-3);
+  --border-hairline: var(--line);
+  --border-soft: var(--line-soft);
+
+  --text-primary: var(--paper);
+  --text-secondary: var(--paper-dim);
+  --text-tertiary: var(--paper-faint);
+  --text-disabled: var(--paper-ghost);
+
+  --action: var(--red);
+  --action-hover: var(--red-deep);
+  --action-on: #FFFFFF;        /* text on red fill */
+  --invite: var(--gold);
+  --invite-on: #1A150C;        /* dark ink text on gold fill */
+
+  --focus-ring: rgba(230, 57, 70, 0.45);
+
+  /* Category accents, semantic */
+  --cat-deck: var(--clay);
+  --cat-kit: var(--sky);
+  --cat-element: var(--sage);
+}

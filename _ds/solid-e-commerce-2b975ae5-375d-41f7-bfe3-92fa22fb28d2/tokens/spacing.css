@@ -1,0 +1,28 @@
+/* Solid Store — spacing, radii, layout tokens */
+
+:root {
+  /* ---- Spacing scale (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 18px;  /* card gap in product grids */
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 72px;  /* vertical rhythm between major sections */
+
+  /* ---- Radii ---- */
+  --radius-button: 8px;
+  --radius-badge: 5px;
+  --radius-input: 12px;
+  --radius-card: 18px;
+  --radius-block: 24px;  /* bundle / large blocks */
+  --radius-pill: 999px;
+
+  /* ---- Layout ---- */
+  --container-max: 1200px;
+  --container-pad: 28px;
+  --section-rhythm: 72px;
+  --grid-gap: 18px;
+}

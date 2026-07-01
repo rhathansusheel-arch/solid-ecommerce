@@ -1,0 +1,8 @@
+/* Solid Store — design system entry point.
+   Consumers link this one file. Import order: fonts → tokens → motion. */
+
+@import "tokens/fonts.css";
+@import "tokens/colors.css";
+@import "tokens/typography.css";
+@import "tokens/spacing.css";
+@import "tokens/motion.css";

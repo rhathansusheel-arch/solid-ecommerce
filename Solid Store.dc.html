@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @keyframes solidPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.35; transform: scale(0.7); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--ink-0); color: var(--paper); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .solid-pulse { animation: solidPulse 1.8s cubic-bezier(0.2,0.7,0.3,1) infinite; display: inline-block; }
+    .hero-animate { animation: fadeUp 0.7s cubic-bezier(0.2,0.7,0.3,1) both; }
+    .hero-animate-2 { animation: fadeUp 0.7s 0.12s cubic-bezier(0.2,0.7,0.3,1) both; }
+    .hero-animate-3 { animation: fadeUp 0.7s 0.22s cubic-bezier(0.2,0.7,0.3,1) both; }
+    .hero-animate-4 { animation: fadeUp 0.7s 0.34s cubic-bezier(0.2,0.7,0.3,1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .solid-pulse { animation: none; }
+      .hero-animate, .hero-animate-2, .hero-animate-3, .hero-animate-4 { animation: none; }
+    }
+
+    /* Nav */
+    .s-nav { position: sticky; top: 0; z-index: 100; background: rgba(14,13,11,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .s-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 28px; height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .s-nav-logo { display: flex; align-items: center; gap: 10px; }
+    .s-nav-links { display: flex; align-items: center; gap: 28px; }
+    .s-nav-link { font-family: var(--font-body); font-size: 14px; color: var(--paper-dim); transition: color 0.18s; }
+    .s-nav-link:hover { color: var(--paper); }
+    .s-nav-right { display: flex; align-items: center; gap: 16px; }
+    .s-cart-btn { display: flex; align-items: center; gap: 7px; background: var(--red); color: #fff; border: none; border-radius: 999px; padding: 7px 16px 7px 13px; font-family: var(--font-body); font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.18s, transform 0.18s; }
+    .s-cart-btn:hover { background: var(--red-deep); transform: translateY(-1px); }
+    .s-cart-count { background: rgba(255,255,255,0.22); border-radius: 999px; font-size: 12px; font-weight: 600; padding: 1px 7px; min-width: 20px; text-align: center; }
+
+    /* Hero */
+    .s-hero { padding: 96px 28px 80px; position: relative; overflow: hidden; }
+    .s-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+    .s-hero-glow { position: absolute; top: -160px; left: -100px; width: 700px; height: 500px; background: radial-gradient(ellipse at 40% 40%, rgba(230,57,70,0.09) 0%, transparent 70%); pointer-events: none; }
+    .s-hero-eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 24px; }
+    .s-hero-h1 { margin: 0; max-width: 820px; font-family: var(--font-display); font-weight: 600; font-size: clamp(40px,6.5vw,72px); letter-spacing: -2.5px; line-height: 1.02; color: var(--paper); text-wrap: pretty; }
+    .s-hero-lead { margin: 26px 0 0; max-width: 560px; font-family: var(--font-body); font-size: 18px; line-height: 1.6; color: var(--paper-dim); }
+    .s-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .s-hero-stats { display: flex; flex-wrap: wrap; gap: 44px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .s-stat-val { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -1px; color: var(--paper); }
+    .s-stat-label { font-family: var(--font-body); font-size: 13px; color: var(--paper-dim); margin-top: 2px; }
+
+    /* Sections */
+    .s-section { padding: 0 28px; margin-bottom: 80px; }
+    .s-container { max-width: 1200px; margin: 0 auto; }
+    .s-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 24px; }
+    @media (max-width: 920px) { .s-grid-3 { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 680px) { .s-grid-3 { grid-template-columns: 1fr; } .s-nav-links { display: none; } }
+
+    /* Testimonials divider */
+    .s-testi-divider { display: flex; align-items: center; gap: 18px; max-width: 1200px; margin: 0 auto 28px; padding: 0 28px; }
+    .s-testi-line { flex: 1; height: 1px; background: var(--line); }
+    .s-testi-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--paper-faint); }
+
+    /* Footer */
+    .s-footer { border-top: 1px solid var(--line); padding: 56px 28px 40px; }
+    .s-footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+    .s-footer-col-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--paper-faint); margin-bottom: 16px; }
+    .s-footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .s-footer-link { font-family: var(--font-body); font-size: 14px; color: var(--paper-dim); transition: color 0.18s; }
+    .s-footer-link:hover { color: var(--paper); }
+    .s-footer-bottom { max-width: 1200px; margin: 48px auto 0; padding-top: 24px; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 760px) { .s-footer-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</helmet>
+
+<!-- ═══ NAV ═══ -->
+<nav class="s-nav">
+  <div class="s-nav-inner">
+
+    <!-- Logo -->
+    <a href="#" class="s-nav-logo">
+      <!-- Solid mark: red rounded square with "s." -->
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#E63946"></rect>
+        <text x="9" y="23" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" font-size="16" fill="#ffffff">s.</text>
+      </svg>
+      <span style="font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: -0.3px; color: var(--paper);">solid</span>
+      <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--paper-faint);">/</span>
+      <span style="font-family: var(--font-display); font-weight: 500; font-size: 15px; letter-spacing: -0.2px; color: var(--paper-dim);">store</span>
+    </a>
+
+    <!-- Nav links -->
+    <nav class="s-nav-links">
+      <a href="#" class="s-nav-link">Pitch decks</a>
+      <a href="#" class="s-nav-link">Website kits</a>
+      <a href="#" class="s-nav-link">UI elements</a>
+      <a href="#" class="s-nav-link" style="color: var(--gold);">The Founder Kit</a>
+    </nav>
+
+    <!-- Right: cart -->
+    <div class="s-nav-right">
+      <button class="s-cart-btn" onClick="{{ openCart }}">
+        <!-- Cart icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        Cart
+        <span class="s-cart-count">{{ cartCount }}</span>
+      </button>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="s-hero">
+  <div class="s-hero-glow"></div>
+  <div class="s-hero-inner">
+
+    <!-- Eyebrow -->
+    <div class="s-hero-eyebrow hero-animate">
+      <span class="solid-pulse" style="width: 8px; height: 8px; border-radius: 999px; background: var(--red); flex-shrink: 0;"></span>
+      <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--paper-dim);">Built in Bangalore<br></span>
+    </div>
+
+    <!-- Headline -->
+    <h1 class="s-hero-h1 hero-animate-2">
+      Design resources from a studio that
+      <span style="color: var(--red);">actually ships.</span>
+    </h1>
+
+    <!-- Lead -->
+    <p class="s-hero-lead hero-animate-3">
+      Every file in the store was made for a real, paying project — not a template gathering dust.
+      Pick it up, plug it in, <span style="color: var(--gold);">and make something you're proud of.</span>
+    </p>
+
+    <!-- CTAs -->
+    <div class="s-hero-ctas hero-animate-4">
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.Button" variant="primary" size="lg" icon-right="arrowRight" hint-size="210px,50px">Explore products</x-import>
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.Button" variant="soft" size="lg" hint-size="210px,50px">See what's in the bundle</x-import>
+    </div>
+
+    <!-- Stats row -->
+    <div class="s-hero-stats hero-animate-4">
+      <div>
+        <div class="s-stat-val">40+</div>
+        <div class="s-stat-label">brands launched</div>
+      </div>
+      <div>
+        <div class="s-stat-val">120+</div>
+        <div class="s-stat-label">happy customers</div>
+      </div>
+      <div>
+        <div class="s-stat-val">5.0</div>
+        <div class="s-stat-label">average rating</div>
+      </div>
+      <div>
+        <div class="s-stat-val">3 min</div>
+        <div class="s-stat-label">instant delivery</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<section class="s-section" style="margin-bottom: 80px;">
+  <div class="s-container">
+    <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.TrustBar" hint-size="100%,100px"></x-import>
+  </div>
+</section>
+
+<!-- ═══ BUNDLE ═══ -->
+<section class="s-section">
+  <div class="s-container">
+    <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.BundleCard" title="The Founder Kit" lead="One bundle to launch a brand: a fundraise-ready pitch deck, two full website kits (Framer + Webflow), and our 60-piece UI element library." was="₹14,500" price="₹8,999" savings="You save ₹5,501 — 38% off" social="117 founders started here" hint-size="100%,280px"></x-import>
+  </div>
+</section>
+
+<!-- ═══ PITCH DECKS ═══ -->
+<section class="s-section">
+  <div class="s-container">
+    <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.SectionHeader" title="Pitch decks" subtitle="Fundraise-ready. Investor-tested. Editable everywhere." hint-size="100%,60px"></x-import>
+    <div class="s-grid-3">
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="deck" title="Startup Pitch — dark" description="12 slides built to close rounds." price="₹1,499" was="₹2,500" is-new="true" hint-size="100%,320px"></x-import>
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="deck" title="SaaS metrics deck" description="15 slides with pre-built MRR, churn and growth chart layouts." price="₹1,999" hint-size="100%,320px"></x-import>
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="deck" title="D2C brand pitch" description="Commerce-first storytelling. 10 slides, warm editorial palette." price="₹1,299" was="₹2,000" hint-size="100%,320px"></x-import>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WEBSITE KITS ═══ -->
+<section class="s-section">
+  <div class="s-container">
+    <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.SectionHeader" title="Website kits" subtitle="Real pages, real platforms — Framer, Webflow, Figma." hint-size="100%,60px"></x-import>
+    <div class="s-grid-3">
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="kit" title="Agency OS — Framer" description="8 pages: Home, About, Work, Blog, Services, Contact + CMS." price="₹3,499" was="₹5,000" is-new="true" hint-size="100%,320px"></x-import>
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="kit" title="SaaS Launch — Webflow" description="Hero, features, pricing, testimonials, CTA. Conversion-tuned." price="₹2,999" hint-size="100%,320px"></x-import>
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="kit" title="Portfolio — Figma" description="A photographer-grade portfolio. 6 layouts, ready to hand off." price="₹2,499" was="₹3,800" hint-size="100%,320px"></x-import>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ UI ELEMENTS ═══ -->
+<section class="s-section">
+  <div class="s-container">
+    <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.SectionHeader" title="UI elements" subtitle="Drop-in pieces. The fastest way to make any page feel finished." hint-size="100%,60px"></x-import>
+    <div class="s-grid-3">
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="element" title="Element library v1" description="60+ buttons, cards, forms and navbars." price="₹1,999" was="₹3,000" hint-size="100%,320px"></x-import>
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="element" title="Form &amp; checkout pack" description="Inputs, validation states, multi-step checkout. Accessible by default." price="₹1,299" hint-size="100%,320px"></x-import>
+      <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.ProductCard" category="element" title="Navigation set" description="12 navbars, mega-menus and mobile drawers. Animated, responsive." price="₹999" was="₹1,600" hint-size="100%,320px"></x-import>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section style="margin-bottom: 80px;">
+  <div class="s-testi-divider">
+    <span class="s-testi-line"></span>
+    <span class="s-testi-label">What people are saying</span>
+    <span class="s-testi-line"></span>
+  </div>
+  <div class="s-section" style="margin-bottom: 0;">
+    <div class="s-container">
+      <div class="s-grid-3">
+        <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.TestimonialCard" quote="We raised our pre-seed with their pitch deck. Investors thought we'd hired an agency." name="Anaya Rao" role="Founder · Hyderabad" hint-size="100%,180px"></x-import>
+        <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.TestimonialCard" quote="Plugged the Framer kit in on a Friday, shipped the site Monday. Nothing felt like a template." name="Karan Mehta" role="Indie founder · Pune" hint-size="100%,180px"></x-import>
+        <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.TestimonialCard" quote="The element library paid for itself on the first project. It's the first tab I open now." name="Devika Pillai" role="Product designer · Bengaluru" hint-size="100%,180px"></x-import>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CUSTOM WORK BAND ═══ -->
+<section class="s-section">
+  <div class="s-container">
+    <div style="background: var(--ink-1); border: 1px solid var(--line); border-radius: 24px; padding: 44px 48px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;">
+      <div style="max-width: 540px;">
+        <h2 style="margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -0.8px; color: var(--paper);">Need something custom? Let's talk.</h2>
+        <p style="margin: 12px 0 0; font-family: var(--font-body); font-size: 15px; line-height: 1.6; color: var(--paper-dim);">The same studio behind these templates takes on full-project work — websites, branding, and AI automation.</p>
+      </div>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+        <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.Button" variant="ghost" size="lg" icon-right="arrowUpRight" hint-size="160px,50px">See our work</x-import>
+        <x-import component-from-global-scope="SolidStoreDesignSystem_2b975a.Button" variant="primary" size="lg" hint-size="140px,50px">Get in touch</x-import>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="s-footer">
+  <div class="s-footer-grid">
+
+    <div>
+      <!-- Logo lockup -->
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="7" fill="#E63946"></rect>
+          <text x="9" y="23" font-family="'Bricolage Grotesque', system-ui, sans-serif" font-weight="700" font-size="16" fill="#ffffff">s.</text>
+        </svg>
+        <span style="font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--paper);">solid</span>
+        <span style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 1.5px; color: var(--paper-faint);">/</span>
+        <span style="font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--paper-dim);">store</span>
+      </div>
+      <p style="margin: 0 0 6px; max-width: 260px; font-family: var(--font-body); font-size: 14px; line-height: 1.6; color: var(--paper-dim);">Made in Bangalore, built to last.</p>
+      <p style="margin: 0; max-width: 260px; font-family: var(--font-body); font-size: 13px; line-height: 1.5; color: var(--paper-faint);">One quiet email a quarter — new packs, no noise.</p>
+    </div>
+
+    <div>
+      <div class="s-footer-col-label">Store</div>
+      <ul class="s-footer-links">
+        <li><a href="#" class="s-footer-link">All products</a></li>
+        <li><a href="#" class="s-footer-link">Pitch decks</a></li>
+        <li><a href="#" class="s-footer-link">Website kits</a></li>
+        <li><a href="#" class="s-footer-link">UI elements</a></li>
+        <li><a href="#" class="s-footer-link">The Founder Kit</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="s-footer-col-label">Studio</div>
+      <ul class="s-footer-links">
+        <li><a href="#" class="s-footer-link">Our work</a></li>
+        <li><a href="#" class="s-footer-link">About</a></li>
+        <li><a href="#" class="s-footer-link">Careers</a></li>
+        <li><a href="#" class="s-footer-link">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="s-footer-col-label">Help</div>
+      <ul class="s-footer-links">
+        <li><a href="#" class="s-footer-link">Licence terms</a></li>
+        <li><a href="#" class="s-footer-link">Refund policy</a></li>
+        <li><a href="#" class="s-footer-link">FAQ</a></li>
+        <li><a href="#" class="s-footer-link">Support</a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="s-footer-bottom">
+    <span style="font-family: var(--font-body); font-size: 13px; color: var(--paper-faint);">© 2026 The Solid Co — built in Bangalore, built to last.</span>
+    <div style="display: flex; gap: 22px;">
+      <a href="#" style="font-family: var(--font-body); font-size: 13px; color: var(--paper-faint);">Twitter</a>
+      <a href="#" style="font-family: var(--font-body); font-size: 13px; color: var(--paper-faint);">Instagram</a>
+      <a href="#" style="font-family: var(--font-body); font-size: 13px; color: var(--paper-faint);">Privacy</a>
+      <a href="#" style="font-family: var(--font-body); font-size: 13px; color: var(--paper-faint);">Terms</a>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 900 },
+  &quot;fontStyle&quot;: {
+    &quot;editor&quot;: &quot;enum&quot;,
+    &quot;options&quot;: [&quot;Default (Bricolage + Inter)&quot;, &quot;Lexend Exa (all text)&quot;],
+    &quot;default&quot;: &quot;Lexend Exa (all text)&quot;,
+    &quot;section&quot;: &quot;Typography&quot;
+  }
+}">
+class Component extends DCLogic {
+  state = { cartCount: 0, cartOpen: false };
+
+  _applyFont() {
+    const useLexa = (this.props.fontStyle ?? 'Lexend Exa (all text)') === 'Lexend Exa (all text)';
+    const id = 'solid-font-override';
+    let el = document.getElementById(id);
+    if (useLexa) {
+      // Inject Google Fonts link if not already there
+      if (!document.getElementById('solid-lexend-link')) {
+        const link = document.createElement('link');
+        link.id = 'solid-lexend-link';
+        link.rel = 'stylesheet';
+        link.href = 'https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@400;500;600;700&display=swap';
+        document.head.appendChild(link);
+      }
+      if (!el) { el = document.createElement('style'); el.id = id; document.head.appendChild(el); }
+      el.textContent = `:root {
+        --font-display: 'Lexend Exa', system-ui, sans-serif;
+        --font-body:    'Lexend Exa', system-ui, sans-serif;
+        --font-mono:    'Lexend Exa', system-ui, sans-serif;
+      }`;
+    } else {
+      if (el) el.textContent = '';
+    }
+  }
+
+  componentDidMount() { this._applyFont(); }
+  componentDidUpdate() { this._applyFont(); }
+
+  renderVals() {
+    return {
+      cartCount: this.state.cartCount,
+      openCart: () => this.setState(s => ({ cartOpen: !s.cartOpen })),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+/* Solid Store — typography tokens
+   Three faces, three jobs. Display = personality, Body = clarity, Label = meta. */
+
+:root {
+  /* ---- Families ---- */
+  --font-display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- Weights ---- */
+  --weight-body: 400;
+  --weight-medium: 500;
+  --weight-display: 600;
+  --weight-mono: 400;
+  --weight-mono-bold: 700;
+
+  /* ---- Type scale (size / weight / tracking) ----
+     Hero clamps from 72 down to 40 on small screens. */
+  --type-hero-size: clamp(40px, 7vw, 72px);
+  --type-hero-weight: 600;
+  --type-hero-tracking: -2.5px;
+  --type-hero-leading: 1.02;
+
+  --type-heading-size: 32px;
+  --type-heading-weight: 600;
+  --type-heading-tracking: -1px;
+  --type-heading-leading: 1.1;
+
+  --type-card-title-size: 17px;
+  --type-card-title-weight: 600;
+  --type-card-title-tracking: -0.3px;
+  --type-card-title-leading: 1.25;
+
+  --type-body-size: 15px;
+  --type-body-weight: 400;
+  --type-body-tracking: 0;
+  --type-body-leading: 1.6;
+
+  --type-lead-size: 18px; /* hero lead paragraph */
+  --type-lead-leading: 1.55;
+
+  --type-small-size: 13px;
+  --type-small-weight: 400;
+  --type-small-leading: 1.5;
+
+  --type-mono-size: 11px;
+  --type-mono-weight: 400;
+  --type-mono-tracking: 2px;
+  --type-mono-transform: uppercase;
+
+  /* Semantic aliases */
+  --text-display: var(--font-display);
+  --text-body-family: var(--font-body);
+  --text-label-family: var(--font-mono);
+}
